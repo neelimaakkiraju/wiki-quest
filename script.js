@@ -285,4 +285,13 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+document.querySelectorAll("[data-term]").forEach((button) =>
+  button.addEventListener("click", () => {
+    els.input.value = button.dataset.term;
+    syncClearButton();
+    clearTimeout(debounceTimer);
+    search(button.dataset.term);
+  })
+);
+
 renderRecent();

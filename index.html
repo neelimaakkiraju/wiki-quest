@@ -4,17 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1F8A95" />
     <meta
       name="description"
       content="WikiQuest — a fast, clean search interface for Wikipedia with live results, recent searches and keyboard shortcuts."
     />
     <title>WikiQuest · Search Wikipedia</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235a49f0'/%3E%3Cpath d='M10 10h12M10 16h12M10 22h7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F8A95'/%3E%3Cpath d='M10 10h12M10 16h12M10 22h7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -22,10 +23,16 @@
   <body>
     <a class="skip-link" href="#searchInput">Skip to search</a>
 
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
     <main class="app">
       <header class="hero">
         <div class="hero-top">
-          <p class="eyebrow">WikiQuest</p>
+          <a class="brand" href="./" aria-label="WikiQuest home">
+            <span class="brand-mark" aria-hidden="true">W</span>
+            WikiQuest
+          </a>
           <button
             id="themeToggle"
             class="icon-btn"
@@ -46,6 +53,7 @@
           </button>
         </div>
 
+        <p class="badge"><span class="dot" aria-hidden="true"></span> Live Wikipedia search</p>
         <h1>Search the world's <em>knowledge</em>.</h1>
         <p class="subtitle">
           Instant results from Wikipedia as you type. Press
@@ -71,6 +79,14 @@
           </button>
           <button class="search-btn" type="submit">Search</button>
         </form>
+
+        <div class="recent try">
+          <span class="recent-label">Try</span>
+          <button class="chip chip-try" type="button" data-term="Ada Lovelace">Ada Lovelace</button>
+          <button class="chip chip-try" type="button" data-term="Black hole">Black hole</button>
+          <button class="chip chip-try" type="button" data-term="Taj Mahal">Taj Mahal</button>
+          <button class="chip chip-try" type="button" data-term="Machine learning">Machine learning</button>
+        </div>
 
         <div id="recentWrap" class="recent" hidden>
           <span class="recent-label">Recent</span>
